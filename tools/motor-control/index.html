@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Motor Control</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Motor Control</h1>
+      <div class="actions">
+        <button id="connectBtn">Connect</button>
+        <button id="disconnectBtn" disabled>Disconnect</button>
+        <span id="status">Disconnected</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <div class="main-col">
+        <section class="card">
+          <h2>Motor Controls (TB6612)</h2>
+          <div class="row">
+            <div class="field checkbox">
+              <label>Enable (STBY)</label>
+              <input type="checkbox" id="motorEnable" />
+            </div>
+            <div class="field checkbox">
+              <label>Brake</label>
+              <input type="checkbox" id="motorBrake" />
+            </div>
+            <div class="field">
+              <label>Direction</label>
+              <select id="motorDir">
+                <option value="1">Forward</option>
+                <option value="-1">Reverse</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label>Speed (PWM 0-255)</label>
+              <input type="range" id="motorPwm" min="0" max="255" step="1" value="0" />
+              <span class="value" id="motorPwmVal">0</span>
+            </div>
+          </div>
+
+          <div class="row actions">
+            <button id="motorStopBtn">Coast Stop</button>
+            <button id="motorBrakeBtn" class="primary">Brake Stop</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Pin Map (Right Side Header)</h2>
+          <p class="note">
+            Default firmware pins: STBY=GPIO42, AIN1=GPIO41, AIN2=GPIO40, PWMA=GPIO39.
+            Update the defines in firmware if your right-side pins differ.
+          </p>
+          <p class="note">
+            TB6612 power: VCC to 3.3V logic, VM to motor supply, and GND common.
+          </p>
+        </section>
+      </div>
+
+      <aside class="log-panel card">
+        <div class="log-header">
+          <h2>Log</h2>
+          <button id="clearLogBtn">Clear Log</button>
+        </div>
+        <pre id="log"></pre>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
